@@ -1,0 +1,11 @@
+/* MaintainerOS — print stylesheet: clean paper output for release notes & boards */
+.sidebar,.topbar-tools,.adoption-bar,.folio,.demo-banner,.toolbar,.quiz-actions,.modal-backdrop,.toast,
+.settings-actions,.card-actions,.text-btn,.btn{display:none !important}
+body{background:#fff;color:#111}
+.layout{display:block}
+.main{max-width:none;padding:0}
+.panel,.stat,.card,.pr-card,.board-col{background:#fff;border:1px solid #999;color:#111;break-inside:avoid}
+.stat-label,.stat-detail,.muted,.card-meta,.pr-meta{color:#444}
+.topbar{border-bottom:2px solid #111}
+textarea{border:1px solid #999;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
