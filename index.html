@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaintainerOS — Open-Source Maintainer Command Centre</title>
+<meta name="description" content="Triage issues, review PRs by risk, generate release checklists, track contributor activity and maintainer load. Free, open source, works offline in your browser.">
+<meta name="theme-color" content="#070706">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MaintainerOS — free open-source tool">
+<meta property="og:description" content="Triage issues, review PRs by risk, generate release checklists and track maintainer load. Free, open source, local-first.">
+<meta property="og:url" content="https://maintainer-os-scorpion21.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MaintainerOS — free open-source tool">
+<meta name="twitter:description" content="Triage issues, review PRs by risk, generate release checklists and track maintainer load. Free, open source, local-first.">
+<link rel="canonical" href="https://maintainer-os-scorpion21.vercel.app/">
+</head>
+<body data-design="cinematic-v4">
+<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="nav-logo" href="#top"><span class="mark">M</span><span>Maintainer<em>OS</em></span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="#console">Console</a><a href="#features">Features</a><a href="#method">Method</a>
+      <a href="https://github.com/mohanrathodmr/maintainer-os" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn-primary btn-small nav-cta" href="#console">Open the console</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" aria-label="Open-source maintainer command centre for triage, review, releases, contributors and rest">Maintainer command centre · <span class="word-rotator" aria-hidden="true">triage</span></p>
+      <h1>Maintain<br><span class="outline">without</span><br><span class="amber">burning out.</span></h1>
+      <p class="hero-sub">Issues, pull requests, releases and contributor load — <strong>one calm console</strong> that scores what matters first, so a solo maintainer ships instead of drowning. Free, MIT, and your data never leaves this browser.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg magnetic" href="#console">Open the console →</a>
+        <button type="button" class="btn btn-ghost btn-lg magnetic" data-goto="issues" data-scroll="#console">Try the triage board</button>
+      </div>
+      <div class="hero-proof">
+        <div><b>08</b><span>Modules</span></div>
+        <div><b>46</b><span>Tests passing</span></div>
+        <div><b>0<i>₹</i></b><span>Free · MIT</span></div>
+        <div><b>0</b><span>Servers · tokens</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual">
+      <div class="hero-stage beam">
+        <svg class="stage-art" viewBox="0 0 640 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="72%" cy="18%" r="65%">
+              <stop offset="0%" stop-color="#f5a623" stop-opacity=".5"/>
+              <stop offset="55%" stop-color="#f5a623" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d1a12"/><stop offset="100%" stop-color="#0d0c09"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="760" fill="#0a0a08"/>
+          <rect width="640" height="760" fill="url(#glow)"/>
+          <g stroke="#2b2820" stroke-width="1">
+            <path d="M0 120H640M0 240H640M0 360H640M0 480H640M0 600H640"/>
+            <path d="M128 0V760M256 0V760M384 0V760M512 0V760"/>
+          </g>
+          <circle cx="470" cy="180" r="150" fill="none" stroke="#f5a623" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle cx="470" cy="180" r="104" fill="none" stroke="#f5a623" stroke-opacity=".2" stroke-dasharray="4 7"/>
+          <circle cx="470" cy="180" r="7" fill="#f5a623"/>
+          <circle cx="596" cy="112" r="5" fill="#ffbe45"/>
+          <circle cx="392" cy="262" r="4" fill="#8f8a7a"/>
+          <g>
+            <rect x="72" y="120" width="392" height="262" rx="18" fill="url(#screen)" stroke="#3a362a"/>
+            <rect x="72" y="120" width="392" height="42" rx="18" fill="#161410"/>
+            <circle cx="100" cy="141" r="6" fill="#ff5a47"/><circle cx="124" cy="141" r="6" fill="#f5a623"/><circle cx="148" cy="141" r="6" fill="#4a4638"/>
+            <rect x="196" y="134" width="150" height="13" rx="6" fill="#2b2820"/>
+            <g fill="#3d392c">
+              <rect x="100" y="192" width="210" height="13" rx="6"/><rect x="100" y="226" width="300" height="13" rx="6"/>
+              <rect x="128" y="260" width="240" height="13" rx="6"/><rect x="128" y="294" width="170" height="13" rx="6"/>
+              <rect x="100" y="328" width="260" height="13" rx="6"/>
+            </g>
+            <rect x="100" y="192" width="86" height="13" rx="6" fill="#f5a623"/>
+            <rect x="128" y="260" width="64" height="13" rx="6" fill="#ffbe45"/>
+            <rect x="100" y="328" width="110" height="13" rx="6" fill="#f4f1e8" fill-opacity=".75"/>
+          </g>
+          <text x="60" y="520" font-family="Space Grotesk,Arial" font-weight="700" font-size="150" fill="none" stroke="#3a362a" stroke-width="1.5" letter-spacing="-6">OS/08</text>
+        </svg>
+        <p class="stage-tag">Live triage · drag the real board below</p>
+        <div class="mini-board" aria-hidden="true">
+          <div class="mini-board-head"><b>Issue triage</b><span>Priority scored</span></div>
+          <div class="mini-cols">
+            <div class="mini-col"><h4>Needs triage</h4>
+              <div class="mini-card hot"><b>Crash on save</b>bug · critical<span class="p">PRIORITY 92</span></div>
+              <div class="mini-card"><b>Dark mode request</b>feature<span class="p">PRIORITY 41</span></div>
+            </div>
+            <div class="mini-col"><h4>Triaged</h4>
+              <div class="mini-card"><b>Export to PDF fails</b>bug<span class="p">PRIORITY 74</span></div>
+              <div class="mini-card"><b>Docs: install steps</b>docs<span class="p">PRIORITY 28</span></div>
+            </div>
+            <div class="mini-col"><h4>In progress</h4>
+              <div class="mini-card"><b>Offline cache</b>feature<span class="p">PRIORITY 63</span></div>
+              <div class="mini-card"><b>Flaky CI test</b>ci<span class="p">PRIORITY 55</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="amber">Duplicate radar</span><b>78% similar — merge?</b></div>
+      <div class="float-chip chip-b"><span class="amber">Load signal</span><b>Steady. Ship it.</b></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+</section>
+
+<div class="wrap console-head" id="console">
+  <p class="eyebrow">The console</p>
+  <h2>Your repo, <span class="amber">under control.</span></h2>
+  <p class="lede">Eight working modules, right here on this page. Import your issues and PRs as JSON, or load the demo data in Settings and drag the board yourself.</p>
+</div>
+<div class="layout">
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <div>
+        <p class="brand-name">MaintainerOS</p>
+        <p class="brand-sub" id="brand-repo">Command centre · local-first</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Modules">
+      <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page"><span class="no" aria-hidden="true">01</span> Dashboard</button>
+      <button type="button" class="nav-item" data-view="issues"><span class="no" aria-hidden="true">02</span> Issue Triage</button>
+      <button type="button" class="nav-item" data-view="prs"><span class="no" aria-hidden="true">03</span> PR Review Queue</button>
+      <button type="button" class="nav-item" data-view="release"><span class="no" aria-hidden="true">04</span> Release Checklist</button>
+      <button type="button" class="nav-item" data-view="contributors"><span class="no" aria-hidden="true">05</span> Contributors</button>
+      <button type="button" class="nav-item" data-view="load"><span class="no" aria-hidden="true">06</span> Maintainer Load</button>
+      <button type="button" class="nav-item" data-view="rules"><span class="no" aria-hidden="true">07</span> Automation Rules</button>
+      <button type="button" class="nav-item" data-view="settings"><span class="no" aria-hidden="true">08</span> Settings &amp; Data</button>
+    </nav>
+    <div class="sidebar-note">
+      <p><strong>Local-first, by design.</strong></p>
+      <p>No GitHub token, no server, no account. Paste or import JSON exports; the whole ledger stays in this browser.</p>
+    </div>
+    <footer class="sidebar-foot">
+      <p>Shortcuts: <kbd>/</kbd> search · <kbd>n</kbd> new issue · <kbd>1–8</kbd> modules</p>
+      <p>By <a href="https://github.com/mohanrathodmr" target="_blank" rel="noopener">Mohan Rathod</a> · MIT licence</p>
+    </footer>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <header class="topbar">
+      <p class="folio"><span>MaintainerOS <b>/</b> Console</span><span>Free · Open source · MIT</span><span>Local-first · No token</span></p>
+      <div class="topbar-row">
+      <div>
+        <h1 id="view-title">Dashboard</h1>
+        <p class="topbar-sub" id="view-subtitle">Your repository workload at a glance.</p>
+      </div>
+      <div class="topbar-tools">
+        <div class="global-search">
+          <label class="visually-hidden" for="global-search">Search issues and pull requests</label>
+          <input type="search" id="global-search" placeholder="Search issues, PRs…  ( / )" autocomplete="off">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="new-issue-btn">New issue <kbd class="kbd-light">n</kbd></button>
+      </div>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="demo-banner" hidden>
+      <p><strong>Demo data is loaded.</strong> Sample issues, PRs and rules are marked “Demo” so you can explore every module. Delete them any time — your own data is never touched.</p>
+      <button type="button" class="btn btn-ghost btn-small" id="clear-demo-btn">Delete demo data</button>
+    </div>
+
+    <!-- 1 DASHBOARD -->
+    <section class="view is-active" id="view-dashboard" aria-label="Dashboard">
+      <div class="stat-grid">
+        <article class="stat stat-hero"><p class="stat-label">Open issues</p><p class="stat-value" id="stat-open">0</p><p class="stat-detail" id="stat-open-detail"></p></article>
+        <article class="stat"><p class="stat-label">PRs awaiting review</p><p class="stat-value" id="stat-prs">0</p><p class="stat-detail" id="stat-prs-detail"></p></article>
+        <article class="stat"><p class="stat-label">High priority</p><p class="stat-value" id="stat-high">0</p><p class="stat-detail">Priority score 70 or above.</p></article>
+        <article class="stat"><p class="stat-label">Possible duplicates</p><p class="stat-value" id="stat-dupes">0</p><p class="stat-detail">Pairs with ≥ 45% text similarity.</p></article>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-head"><h2>Issues by status</h2><button type="button" class="text-btn" data-goto="issues">Triage board →</button></div>
+          <div id="status-chart" role="img" aria-label="Bar chart of issues by status"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Needs attention first</h2><button type="button" class="text-btn" data-goto="prs">PR queue →</button></div>
+          <ul class="attention-list" id="attention-list"></ul>
+        </article>
+      </div>
+      <div class="panel-grid">
+        <article class="panel">
+          <div class="panel-head"><h2>New issues per week</h2><button type="button" class="text-btn" data-goto="load">Load analytics →</button></div>
+          <div id="dash-week-chart"></div>
+        </article>
+        <article class="panel">
+          <h2>How MaintainerOS helps</h2>
+          <ol class="steps">
+            <li><strong>Import</strong> issues/PRs as JSON, or add them manually.</li>
+            <li><strong>Triage</strong> with auto-label suggestions, priority scores and duplicate warnings.</li>
+            <li><strong>Review</strong> PRs in risk order with a checklist per PR.</li>
+            <li><strong>Ship</strong> with a generated release checklist and grouped changelog.</li>
+          </ol>
+          <p class="muted small">Scores are transparent heuristics, not magic — every formula is shown where it is used and documented in the README.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2 ISSUES -->
+    <section class="view" id="view-issues" aria-label="Issue triage board">
+      <div class="toolbar">
+        <label class="search-field"><span class="visually-hidden">Filter issues</span>
+          <input type="search" id="issue-search" placeholder="Filter by title, author, label…"></label>
+        <label class="select-field"><span>Label</span>
+          <select id="issue-label-filter"><option value="all">All labels</option></select></label>
+        <label class="select-field"><span>Sort</span>
+          <select id="issue-sort">
+            <option value="priority">Priority ↓</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="reactions">Reactions ↓</option>
+          </select></label>
+        <button type="button" class="btn btn-ghost" id="toggle-import-issues">Import JSON</button>
+      </div>
+
+      <article class="panel import-panel" id="import-issues-panel" hidden>
+        <h2>Import issues from JSON</h2>
+        <p class="panel-intro">Paste an array like <code>[{"title":"Crash on save","body":"Steps…","author":"ana","severity":"high","reactions":4,"createdAt":"2026-12-20"}]</code>. Only <code>title</code> is required. Auto-labels and automation rules run on import.</p>
+        <label class="visually-hidden" for="import-issues-text">Issues JSON</label>
+        <textarea id="import-issues-text" rows="6" placeholder='[{"title":"..."}]'></textarea>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-ghost" id="import-issues-sample">Insert sample</button>
+          <button type="button" class="btn btn-primary" id="import-issues-run">Import issues</button>
+        </div>
+        <p class="muted small" id="import-issues-result" aria-live="polite"></p>
+      </article>
+
+      <p class="muted small">Priority = severity (≤40) + age (≤25) + reactions (≤20) + unlabelled bonus (15). Drag a card by its body and drop it in another column — it tilts, lifts and snaps in. The ← → buttons do the same job without a mouse.</p>
+      <div class="board" id="issue-board"></div>
+    </section>
+
+    <!-- 3 PRS -->
+    <section class="view" id="view-prs" aria-label="Pull request review queue">
+      <div class="toolbar">
+        <label class="search-field"><span class="visually-hidden">Filter pull requests</span>
+          <input type="search" id="pr-search" placeholder="Filter PRs by title or author…"></label>
+        <label class="select-field"><span>Status</span>
+          <select id="pr-status-filter">
+            <option value="all">All statuses</option><option value="open">Open</option>
+            <option value="changes">Changes requested</option><option value="approved">Approved</option><option value="merged">Merged</option>
+          </select></label>
+        <label class="select-field"><span>Sort</span>
+          <select id="pr-sort"><option value="risk">Risk ↓</option><option value="newest">Newest first</option><option value="smallest">Smallest first</option></select></label>
+        <button type="button" class="btn btn-primary" id="new-pr-btn">+ Add PR</button>
+        <button type="button" class="btn btn-ghost" id="toggle-import-prs">Import JSON</button>
+      </div>
+      <article class="panel import-panel" id="import-prs-panel" hidden>
+        <h2>Import pull requests from JSON</h2>
+        <p class="panel-intro">Paste an array like <code>[{"title":"Add cache","author":"ana","filesChanged":6,"linesChanged":240,"testsPassed":true}]</code>. Only <code>title</code> is required.</p>
+        <label class="visually-hidden" for="import-prs-text">Pull requests JSON</label>
+        <textarea id="import-prs-text" rows="6" placeholder='[{"title":"..."}]'></textarea>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-ghost" id="import-prs-sample">Insert sample</button>
+          <button type="button" class="btn btn-primary" id="import-prs-run">Import PRs</button>
+        </div>
+        <p class="muted small" id="import-prs-result" aria-live="polite"></p>
+      </article>
+      <p class="muted small">Risk score = size (≤45) + files touched (≤25) + missing/failing tests (30). Review high-risk PRs with the checklist expanded.</p>
+      <div class="pr-list" id="pr-list"></div>
+      <p class="empty-note" id="pr-empty" hidden>No pull requests match. Add one manually or import a JSON array.</p>
+    </section>
+
+    <!-- 4 RELEASE -->
+    <section class="view" id="view-release" aria-label="Release checklist generator">
+      <div class="panel-grid panel-grid-wide">
+        <article class="panel">
+          <h2>Release setup</h2>
+          <form id="release-form">
+            <div class="form-2col">
+              <div class="form-row"><label for="release-version">Version</label>
+                <input type="text" id="release-version" placeholder="v1.2.0" pattern="v?\d+\.\d+\.\d+.*" title="Use semantic versioning, e.g. v1.2.0" required></div>
+              <div class="form-row"><label for="release-date">Release date</label>
+                <input type="date" id="release-date" required></div>
+            </div>
+            <div class="form-row"><label for="release-name">Release name <span class="muted">(optional)</span></label>
+              <input type="text" id="release-name" maxlength="60" placeholder="e.g. Winter cleanup"></div>
+            <button type="submit" class="btn btn-primary">Generate checklist &amp; changelog</button>
+          </form>
+          <h3 class="sub-head">Checklist</h3>
+          <p class="muted small" id="release-progress-note">Generate a release to start the checklist.</p>
+          <div class="progress-track" role="progressbar" aria-label="Release checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="release-bar-wrap"><div class="progress-fill" id="release-bar"></div></div>
+          <ul class="checklist" id="release-checklist"></ul>
+        </article>
+        <article class="panel output-panel">
+          <div class="panel-head"><h2>Release notes (Markdown)</h2>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost btn-small" id="copy-release-btn">Copy</button>
+              <button type="button" class="btn btn-ghost btn-small" id="download-release-btn">Download .md</button>
+            </div></div>
+          <p class="panel-intro">Grouped automatically from merged PRs and completed issues: Features, Fixes, Docs, Other.</p>
+          <textarea id="release-output" rows="24" aria-label="Generated release notes in Markdown, editable"></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 CONTRIBUTORS -->
+    <section class="view" id="view-contributors" aria-label="Contributors">
+      <div class="stat-grid stat-grid-3">
+        <article class="stat"><p class="stat-label">Contributors seen</p><p class="stat-value" id="con-count">0</p><p class="stat-detail">From imported issues and PRs.</p></article>
+        <article class="stat"><p class="stat-label">Most active</p><p class="stat-value stat-value-small" id="con-top">—</p><p class="stat-detail" id="con-top-detail"></p></article>
+        <article class="stat"><p class="stat-label">First-time authors</p><p class="stat-value" id="con-new">0</p><p class="stat-detail">One contribution so far — welcome them.</p></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h2>Leaderboard</h2>
+          <label class="select-field"><span>Sort</span>
+            <select id="con-sort"><option value="total">Total activity</option><option value="prs">PRs</option><option value="issues">Issues</option><option value="merged">Merged PRs</option></select></label>
+        </div>
+        <div id="con-chart"></div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Contributor</th><th scope="col">Issues</th><th scope="col">PRs</th><th scope="col">Merged</th><th scope="col">Total</th></tr></thead>
+          <tbody id="con-body"></tbody>
+        </table></div>
+        <p class="empty-note" id="con-empty" hidden>No contributors yet. Import issues or PRs with author names and the leaderboard builds itself.</p>
+      </article>
+    </section>
+
+    <!-- 6 LOAD -->
+    <section class="view" id="view-load" aria-label="Maintainer load analytics">
+      <div class="stat-grid stat-grid-3">
+        <article class="stat"><p class="stat-label">Open workload</p><p class="stat-value" id="load-open">0</p><p class="stat-detail">Open issues + PRs awaiting review.</p></article>
+        <article class="stat"><p class="stat-label">Oldest open item</p><p class="stat-value"><span id="load-oldest">0</span><span class="stat-unit"> days</span></p><p class="stat-detail" id="load-oldest-detail"></p></article>
+        <article class="stat"><p class="stat-label">Load signal</p><p class="stat-value stat-value-small" id="load-signal">—</p><p class="stat-detail">A heuristic, not a diagnosis.</p></article>
+      </div>
+      <article class="panel load-warning" id="load-warning" hidden>
+        <h2>Load is building up</h2>
+        <p id="load-warning-text"></p>
+        <p class="muted small">Honest note: this warning is a simple heuristic from open-item count, age and weekly inflow. It cannot measure how you feel. If maintaining feels heavy, consider triage-only weeks, co-maintainers, or a stated response-time policy — rest is part of maintenance.</p>
+      </article>
+      <div class="panel-grid">
+        <article class="panel"><h2>New issues per week</h2><div id="load-week-chart"></div></article>
+        <article class="panel"><h2>Open items by age</h2><div id="load-age-chart"></div>
+          <p class="muted small">Age buckets for open issues and PRs awaiting review.</p></article>
+      </div>
+      <article class="panel">
+        <h2>Response load</h2>
+        <div id="load-response"></div>
+      </article>
+    </section>
+
+    <!-- 7 RULES -->
+    <section class="view" id="view-rules" aria-label="Automation rules">
+      <div class="panel-grid panel-grid-wide">
+        <article class="panel">
+          <h2>Keyword → label rules</h2>
+          <p class="panel-intro">When an issue is added or imported, matching rules add their label automatically. Matching is case-insensitive and checks title + body.</p>
+          <form id="rule-form">
+            <div class="form-2col">
+              <div class="form-row"><label for="rule-keyword">If text contains</label>
+                <input type="text" id="rule-keyword" maxlength="50" placeholder="e.g. crash" required></div>
+              <div class="form-row"><label for="rule-label">Add label</label>
+                <input type="text" id="rule-label" maxlength="40" placeholder="e.g. bug" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add rule</button>
+          </form>
+          <ul class="rule-list" id="rule-list"></ul>
+          <p class="empty-note" id="rule-empty" hidden>No rules yet. Add your first keyword rule above.</p>
+        </article>
+        <article class="panel">
+          <h2>Test your rules</h2>
+          <p class="panel-intro">Paste sample issue text and see which labels the built-in auto-labeller and your rules would apply — before anything is saved.</p>
+          <div class="form-row"><label for="rule-test-title">Sample title</label>
+            <input type="text" id="rule-test-title" placeholder="e.g. App crashes when exporting to PDF"></div>
+          <div class="form-row"><label for="rule-test-body">Sample body</label>
+            <textarea id="rule-test-body" rows="4" placeholder="Steps to reproduce…"></textarea></div>
+          <button type="button" class="btn btn-primary" id="rule-test-run">Run test</button>
+          <div class="rule-test-result" id="rule-test-result" aria-live="polite"></div>
+          <h3 class="sub-head">Apply to existing issues</h3>
+          <p class="muted small">Re-run auto-labelling and rules over every issue already on the board.</p>
+          <button type="button" class="btn btn-ghost" id="rules-apply-all">Apply rules to all issues</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 SETTINGS -->
+    <section class="view" id="view-settings" aria-label="Settings and data">
+      <div class="panel-grid">
+        <article class="panel">
+          <h2>Repository settings</h2>
+          <form id="settings-form">
+            <div class="form-row"><label for="set-repo">Repository name</label>
+              <input type="text" id="set-repo" maxlength="80" placeholder="owner/repository"></div>
+            <div class="form-row"><label for="set-maintainer">Maintainer name</label>
+              <input type="text" id="set-maintainer" maxlength="60"></div>
+            <div class="form-row"><label for="set-capacity">Comfortable open-item capacity</label>
+              <input type="number" id="set-capacity" min="1" max="500" step="1">
+              <p class="muted small">Used by the load heuristic. Set it to what one person can honestly hold.</p></div>
+            <button type="submit" class="btn btn-primary">Save settings</button>
+          </form>
+        </article>
+        <article class="panel">
+          <h2>Data</h2>
+          <p class="panel-intro">Everything lives in this browser (localStorage). Export regularly — clearing browser data deletes the workspace.</p>
+          <div class="settings-actions">
+            <button type="button" class="btn btn-primary" id="export-btn">Export workspace (JSON)</button>
+            <label class="btn btn-ghost file-btn" for="import-file">Import workspace</label>
+            <input type="file" id="import-file" accept="application/json" class="visually-hidden">
+            <button type="button" class="btn btn-ghost" id="load-demo-btn">Load demo data</button>
+            <button type="button" class="btn btn-danger-ghost" id="reset-btn">Reset everything</button>
+          </div>
+          <h3 class="sub-head">Storage</h3>
+          <p class="muted small" id="storage-info">—</p>
+          <h3 class="sub-head">Honest limits</h3>
+          <ul class="limits">
+            <li>No live GitHub sync — import/export JSON manually.</li>
+            <li>Priority, risk and load scores are transparent heuristics, not predictions.</li>
+            <li>Duplicate detection is text similarity; always read both issues before closing one.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="main-foot"><p>MaintainerOS — built by Mohan Rathod. Your repository data never leaves this browser.</p></footer>
+  </main>
+</div>
+
+
+<section class="section" id="features">
+  <div class="wrap">
+    <p class="eyebrow">What it does</p>
+    <h2>Three jobs.<br><span class="amber">Done properly.</span></h2>
+    <div class="showcase">
+      <article class="show-card reveal">
+        <div class="show-copy"><span class="show-num">01 / TRIAGE</span>
+          <h3>Drag. Drop.<br>Decided.</h3>
+          <p>Every issue gets a transparent priority score — severity, waiting time, reactions, triage state — plus auto-label suggestions and a duplicate radar. Drag cards between columns; they lift, tilt and snap like physical slips.</p>
+          <p><button type="button" class="text-btn" data-goto="issues" data-scroll="#console">Open the triage board →</button></p></div>
+        <div class="show-visual" aria-hidden="true">
+          <div class="mock-row"><span><b>Crash on save</b> · bug</span><span class="p">92</span></div>
+          <div class="mock-row"><span><b>Export to PDF fails</b> · bug</span><span class="p">74</span></div>
+          <div class="mock-row"><span><b>Offline cache</b> · feature</span><span class="p">63</span></div>
+          <div class="mock-row"><span><b>Duplicate?</b> 78% similar to #41</span><span class="p">CHECK</span></div>
+        </div>
+      </article>
+      <article class="show-card flip reveal">
+        <div class="show-copy"><span class="show-num">02 / REVIEW</span>
+          <h3>Risk first,<br>not newest first.</h3>
+          <p>Pull requests queue by risk — size, files touched, missing tests — each with its own review checklist. The scary 900-line PR can no longer hide under ten typo fixes.</p>
+          <p><button type="button" class="text-btn" data-goto="prs" data-scroll="#console">Open the PR queue →</button></p></div>
+        <div class="show-visual" aria-hidden="true">
+          <div class="mock-row"><span><b>Add offline cache</b> · 14 files</span><span class="p">RISK 81</span></div>
+          <div class="mock-bar"><i style="width:81%"></i></div>
+          <div class="mock-row"><span><b>Fix README typo</b> · 1 file</span><span class="p">RISK 6</span></div>
+          <div class="mock-bar"><i style="width:6%"></i></div>
+        </div>
+      </article>
+      <article class="show-card reveal">
+        <div class="show-copy"><span class="show-num">03 / RELEASE</span>
+          <h3>Ship day,<br>without panic.</h3>
+          <p>Generate a release checklist and a grouped changelog — Features, Fixes, Docs — straight from merged PRs and completed issues. Copy it, download it, publish it.</p>
+          <p><button type="button" class="text-btn" data-goto="release" data-scroll="#console">Generate a release →</button></p></div>
+        <div class="show-visual" aria-hidden="true">
+          <div class="mock-check done"><span class="box">✓</span><span>Bump version &amp; tag</span></div>
+          <div class="mock-check done"><span class="box">✓</span><span>Changelog grouped</span></div>
+          <div class="mock-check"><span class="box"></span><span>Announce to contributors</span></div>
+          <div class="mock-check"><span class="box"></span><span>Thank first-time authors</span></div>
+        </div>
+      </article>
+    </div>
+
+
+    <div class="bento-head reveal">
+      <p class="eyebrow">Everything in one place</p>
+      <h2>One console.<br><span class="shimmer">Every maintainer job.</span></h2>
+    </div>
+    <div class="bento-grid">
+      <article class="bento-card bento-wide beam">
+        <span class="bento-tag">01 · Triage</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></div>
+        <h3>The board that scores itself</h3>
+        <p>Drag issues between columns while priority, auto-labels and duplicate warnings update underneath. The formula is printed on every card — no black box.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">02 · Review</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3.4-9 5"/></svg></div>
+        <h3>PRs by risk</h3>
+        <p>Size, files and missing tests decide the queue — not whoever shouted last.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">03 · Release</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c4-1 11-8 13-13l1-3-3 1C11 6 6 13 5 19Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 19l-2 2M8 16l-3.5.5L6 13"/></svg></div>
+        <h3>Ship-day checklist</h3>
+        <p>Grouped changelog and a 10-step checklist, generated from merged work.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">04 · People</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.8c1.6.7 2.5 2 2.9 4.2"/></svg></div>
+        <h3>Welcome contributors</h3>
+        <p>First-time authors are spotted automatically, so nobody's first PR goes unthanked.</p>
+        <div class="bento-avatars" aria-hidden="true"><span>A</span><span>R</span><span>K</span><span>+</span></div>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">05 · Load</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.2-4.2"/><circle cx="12" cy="15" r="1.4"/></svg></div>
+        <h3>Know your load</h3>
+        <p>Open items vs a capacity you set. When it climbs, the console says so — plainly.</p>
+        <div class="bento-meter" aria-hidden="true"><i></i></div>
+      </article>
+      <article class="bento-card bento-wide">
+        <span class="bento-tag">06 · Local-first</span>
+        <div class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+        <h3>No token. No server. No account.</h3>
+        <p>Import JSON, work offline, export when you like. Your repository data never leaves this browser — that is the whole privacy policy.</p>
+      </article>
+    </div>
+
+    <div class="numbers reveal">
+      <div><b>08</b><span>Working modules</span></div>
+      <div><b>46</b><span>Automated tests · JS + Python</span></div>
+      <div><b>1.3<i>k</i></b><span>Lines of vanilla JS</span></div>
+      <div><b>0</b><span>Trackers · accounts · fees</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <p class="eyebrow">The method</p>
+    <h2>No magic.<br><span class="amber">Just maths you can read.</span></h2>
+    <div class="method-grid">
+      <div class="formula reveal">
+        <span class="cm">// priority score, out of 100</span><br>
+        priority = <b>severity</b> (≤40)<br>
+        &nbsp;&nbsp;+ <b>waiting time</b> (≤25)<br>
+        &nbsp;&nbsp;+ <b>reactions</b> (≤20)<br>
+        &nbsp;&nbsp;+ <b>unlabelled bonus</b> (15)<br><br>
+        <span class="cm">// PR risk, out of 100</span><br>
+        risk = <b>size</b> (≤45) + <b>files</b> (≤25)<br>
+        &nbsp;&nbsp;+ <b>missing tests</b> (30)
+      </div>
+      <div class="method-copy reveal">
+        <p><strong>Every score explains itself.</strong> Open “Why this priority?” on any card and each factor is listed with its points. No black-box AI ranking your community's work.</p>
+        <p><strong>Local-first, honestly.</strong> There is no live GitHub sync and no token to leak — you import JSON exports, and everything lives in your browser's storage until you export it back out.</p>
+        <p><strong>Load is a signal, not a diagnosis.</strong> The maintainer-load module watches open items, age and weekly inflow against a capacity you set — and tells you plainly when rest is the right call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Issue modal -->
+<div class="modal-backdrop" id="issue-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="issue-modal-title">
+    <div class="panel-head"><h2 id="issue-modal-title">New issue</h2>
+      <button type="button" class="text-btn" data-close-modal aria-label="Close">Close ×</button></div>
+    <form id="issue-form">
+      <input type="hidden" id="issue-id">
+      <div class="form-row"><label for="issue-title">Title</label>
+        <input type="text" id="issue-title" maxlength="140" placeholder="e.g. Crash when saving an empty note" required></div>
+      <div class="form-row"><label for="issue-body">Body</label>
+        <textarea id="issue-body" rows="4" maxlength="3000" placeholder="What happened? Steps to reproduce?"></textarea></div>
+      <div class="form-2col">
+        <div class="form-row"><label for="issue-author">Author</label>
+          <input type="text" id="issue-author" maxlength="50" placeholder="github-username"></div>
+        <div class="form-row"><label for="issue-severity">Severity</label>
+          <select id="issue-severity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div>
+      </div>
+      <div class="form-2col">
+        <div class="form-row"><label for="issue-reactions">Reactions (count)</label>
+          <input type="number" id="issue-reactions" min="0" value="0"></div>
+        <div class="form-row"><label for="issue-status">Status</label>
+          <select id="issue-status">
+            <option value="triage">Needs triage</option><option value="triaged">Triaged</option>
+            <option value="progress">In progress</option><option value="done">Done</option>
+          </select></div>
+      </div>
+      <div class="form-row"><label for="issue-labels">Labels <span class="muted">(comma separated; auto-suggestions are added on save)</span></label>
+        <input type="text" id="issue-labels" placeholder="bug, good first issue"></div>
+      <p class="muted small" id="issue-suggestion" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger-ghost" id="issue-delete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save issue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PR modal -->
+<div class="modal-backdrop" id="pr-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pr-modal-title">
+    <div class="panel-head"><h2 id="pr-modal-title">Add pull request</h2>
+      <button type="button" class="text-btn" data-close-modal aria-label="Close">Close ×</button></div>
+    <form id="pr-form">
+      <input type="hidden" id="pr-id">
+      <div class="form-row"><label for="pr-title">Title</label>
+        <input type="text" id="pr-title" maxlength="140" placeholder="e.g. Add offline cache for notes" required></div>
+      <div class="form-2col">
+        <div class="form-row"><label for="pr-author">Author</label>
+          <input type="text" id="pr-author" maxlength="50" placeholder="github-username"></div>
+        <div class="form-row"><label for="pr-status">Status</label>
+          <select id="pr-status"><option value="open">Open</option><option value="changes">Changes requested</option><option value="approved">Approved</option><option value="merged">Merged</option></select></div>
+      </div>
+      <div class="form-2col">
+        <div class="form-row"><label for="pr-files">Files changed</label>
+          <input type="number" id="pr-files" min="0" value="1"></div>
+        <div class="form-row"><label for="pr-lines">Lines changed (+/− total)</label>
+          <input type="number" id="pr-lines" min="0" value="50"></div>
+      </div>
+      <div class="form-row"><label for="pr-tests">Tests</label>
+        <select id="pr-tests"><option value="passed">Tests passing</option><option value="failed">Tests failing</option><option value="none">No tests</option></select></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger-ghost" id="pr-delete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save PR</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="assets/js/app.js"></script>
+<!-- Anime.js 3.2.2 (MIT, animejs.com) — optional motion layer; the app works without it. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" integrity="sha384-/Mc/2ffICYME94wcPOYwoL99IzpbvFsDTty0/5V5t22x2n26tp8JRSsxKjvgZuZs" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="assets/js/motion.js"></script>
+
+<footer class="adoption-bar">
+  <div class="adoption-inner">
+  <p class="big">Maintain<br><span class="amber">in peace.</span></p>
+  <p class="colophon"><strong>MaintainerOS.</strong> Free &amp; open source (MIT), built by Mohan Rathod. No analytics, no tracking — your data stays in your browser.</p>
+  <nav aria-label="Share and support">
+    <a href="https://github.com/mohanrathodmr/maintainer-os" target="_blank" rel="noopener">Star on GitHub →</a>
+    <a href="https://github.com/mohanrathodmr/maintainer-os/issues" target="_blank" rel="noopener">Feedback / Report bug</a>
+    <a href="https://twitter.com/intent/tweet?text=MaintainerOS — free open-source tool. Try it: https://maintainer-os-scorpion21.vercel.app/" target="_blank" rel="noopener">Share on X</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://maintainer-os-scorpion21.vercel.app/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://wa.me/?text=MaintainerOS — free open-source tool. Try it: https://maintainer-os-scorpion21.vercel.app/" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Link copied'">Copy link</button>
+  </nav>
+  </div>
+</footer>
+</body>
+</html>
