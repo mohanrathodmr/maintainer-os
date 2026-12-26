@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maintainer-os-scorpion21.vercel.app/sitemap.xml
