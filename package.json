@@ -1,0 +1,17 @@
+{
+  "name": "maintainer-os",
+  "version": "1.1.0",
+  "description": "Open-source maintainer command centre: issue triage, PR risk queue, release checklists, contributor and load analytics. Local-first, no server.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Mohan Rathod",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check assets/js/app.js && node --check assets/js/utils.js && node --check assets/js/store.js && node --check assets/js/charts.js && node --check assets/js/motion.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
