@@ -1,0 +1,18 @@
+{
+  "name": "MaintainerOS \u2014 Open-Source Maintainer Command Centre",
+  "short_name": "MaintainerOS",
+  "description": "Issue triage, PR risk queue, release checklists, contributor and maintainer-load analytics. Local-first.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#faf8f2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
